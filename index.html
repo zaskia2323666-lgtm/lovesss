@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specially For You ❤️</title>
+    <!-- Mengambil font estetik dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Quicksand:wght=400;600;700&display=swap" rel="stylesheet">
+
+    <!-- 🎨 KODE HIASAN CSS LANGSUNG DI SINI BIAR PINK NYA MERATA -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0e9 100%);
+            color: #5c4b51;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .floating-music {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: none;
+            box-shadow: 0 4px 15px rgba(255, 117, 151, 0.2);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 99;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-header {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .heart-animation {
+            font-size: 2.5rem;
+            animation: bounceEffect 2s infinite ease-in-out;
+        }
+        .main-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: #ff7597;
+        }
+        .main-header p {
+            font-size: 0.85rem;
+            color: #8c767e;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 5px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.2);
+        }
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 10px 5px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #8c767e;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ff9ebb 0%, #ff7597 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 117, 151, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .card-aesthetic {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.25);
+            text-align: center;
+        }
+
+        .spotify-card {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(8px) !important;
+            color: #5c4b51 !important;
+            padding: 18px !important;
+            text-align: left !important;
+            border: 1px solid rgba(255, 117, 151, 0.2) !important;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.2) !important;
+        }
+        .spotify-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .spotify-status {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ff7597;
+            font-weight: 700;
+        }
+        .spotify-track-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .spotify-album-art {
+            width: 65px;
+            height: 65px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid #ffe0e9;
+        }
+        .spotify-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #5c4b51;
+        }
+        .spotify-artist {
+            font-size: 0.85rem;
+            color: #8c767e;
+        }
+        .spotify-progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .time-text {
+            font-size: 0.7rem;
+            color: #8c767e;
+        }
+        .spotify-progress-bar {
+            flex: 1;
+            height: 5px;
+            background: #ffe0e9;
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+        .spotify-progress-current {
+            width: 0%;
+            height: 100%;
+            background: #ff7597;
+            border-radius: 3px;
+        }
+        .spotify-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+        .spot-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .play-main {
+            font-size: 1.8rem !important;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffe0e9;
+            color: #ff7597;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .envelope-box {
+            font-size: 3.8rem;
+            margin: 15px 0;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .envelope-box:hover { transform: scale(1.15) rotate(-5deg); }
+        .quote-box { background: rgba(255, 117, 151, 0.05); }
+        .romantic-quote { font-style: italic; font-size: 0.95rem; line-height: 1.5; }
+        .sub-text { font-size: 0.75rem; color: #b5a4aa; margin-top: 5px; }
+
+        /* TAB STORY & FUN ZONE */
+        .gallery-vertical { display: flex; flex-direction: column; gap: 20px; }
+        .polaroid-frame { background: #ffffff; padding: 10px 10px 15px 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; }
+        .polaroid-frame img { width: 100%; height: 220px; object-fit: cover; }
+        .caption { font-family: 'Dancing Script', cursive; font-size: 1.3rem; margin-top: 10px; }
+        .counter-display { font-size: 2.8rem; font-weight: 700; color: #ff527b; margin: 15px 0; }
+        .btn-action { background: linear-gradient(135deg, #ff9ebb 0%, #ff7597 100%); color: white; border: none; padding: 12px 24px; border-radius: 25px; font-weight: 700; cursor: pointer; }
+        .btn-group { display: flex; justify-content: center; gap: 12px; margin-top: 15px; }
+        .btn-choice { border: none; padding: 10px 20px; border-radius: 20px; color: white; font-weight: 600; cursor: pointer; }
+        .btn-yes { background-color: #ff7597; }
+        .btn-no { background-color: #b5a4aa; }
+        .response-box { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease-in-out; font-weight: 600; font-size: 0.9rem; }
+        .response-box.show { max-height: 60px; opacity: 1; margin-top: 15px; }
+
+        /* --- STYLE BARU UNTUK TAB WISHES --- */
+        .wish-box {
+            background: rgba(255, 255, 255, 0.8) !important;
+            text-align: left !important;
+            padding: 25px 20px !important;
+        }
+        .wish-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff7597;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .wish-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .wish-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #5c4b51;
+        }
+        .wish-bullet {
+            font-size: 1rem;
+            margin-top: -1px;
+        }
+
+        /* MODAL POPUP SURAT */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.35); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 100; padding: 20px; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-card { background: #fff5f7; width: 100%; max-width: 340px; padding: 25px 20px; border-radius: 24px; text-align: center; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.6rem; cursor: pointer; color: #b5a4aa; }
+        .modal-body { background: #ffffff; padding: 15px; border-radius: 16px; text-align: left; font-size: 0.9rem; line-height: 1.6; margin-top: 15px; max-height: 280px; overflow-y: auto; }
+        footer { text-align: center; margin: 25px 0 15px 0; font-size: 0.75rem; color: #b5a4aa; }
+
+        @keyframes bounceEffect { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .shake-anim { animation: shakePhysics 0.4s ease-in-out; }
+        @keyframes shakePhysics { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- MUSIK LATAR -->
+    <audio id="bg-music" src="sempurna.mpeg" loop></audio>
+    <button class="floating-music" onclick="togglePlayPause()">🎵</button>
+
+    <div class="mobile-container">
+        
+        <header class="main-header">
+            <div class="heart-animation">🌸</div>
+            <h1>Haii Gantenggkuu! ✨</h1>
+            <p>Ada ruang kecil yang sengaja aku bikin khusus buat kamu...</p>
+        </header>
+
+        <!-- MENU NAVIGASI TAB -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'home-tab')">🏠 Home</button>
+            <button class="tab-btn" onclick="switchTab(event, 'story-tab')">📸 Our Story</button>
+            <button class="tab-btn" onclick="switchTab(event, 'fun-tab')">🎮 Fun Zone</button>
+            <button class="tab-btn" onclick="switchTab(event, 'wish-tab')">✨ Wish</button>
+        </nav>
+
+        <main class="content-area">
+
+            <!-- ================= TAB 1: HOME ================= -->
+            <div id="home-tab" class="tab-content active">
+                
+                <!-- 🎵 CARD PLAYLIST SPOTIFY AESTHETIC (WARNA PINK PUTIH) -->
+                <div class="card-aesthetic spotify-card">
+                    <div class="spotify-header">
+                        <span class="spotify-logo">🟢</span>
+                        <span class="spotify-status">Now Playing</span>
+                    </div>
+                    <div class="spotify-track-info">
+                        <img class="spotify-album-art" src="love3.jpeg" alt="Album Art">
+                        <div class="spotify-text">
+                            <div class="spotify-title">Sempurna ✨</div>
+                            <div class="spotify-artist">Dengerin ini sambil baca ya...</div>
+                        </div>
+                    </div>
+                    <div class="spotify-progress-container">
+                        <span class="time-text" id="current-time">0:00</span>
+                        <div class="spotify-progress-bar">
+                            <div class="spotify-progress-current" id="progress-running"></div>
+                        </div>
+                        <span class="time-text">3:45</span>
+                    </div>
+                    <div class="spotify-controls">
+                        <button class="spot-btn">⏮️</button>
+                        <button class="spot-btn play-main" onclick="togglePlayPause()" id="spotify-play-btn">▶️</button>
+                        <button class="spot-btn">⏭️</button>
+                    </div>
+                </div>
+
+                <!-- Kotak Amplop Surat Misterius -->
+                <div class="card-aesthetic">
+                    <span class="badge">Pesan Spesial ✉️</span>
+                    <h3>Klik Amplop Ini Dong</h3>
+                    <div class="envelope-box" onclick="openModal()">📩</div>
+                    <p class="sub-text">Ada surat rahasia di dalamnya...</p>
+                </div>
+                
+                <div class="card-aesthetic quote-box">
+                    <p class="romantic-quote">"Kamu tahu nggaa? Dari semua hal yang bikin aku bersyukur tahun ini, bisa kenal dan sayang sama kamu itu ada di urutan paling atas. Makasih yaaa udah selalu jadi alasan aku buat senyum." 💖</p>
+                </div>
+            </div>
+
+            <!-- ================= TAB 2: OUR STORY ================= -->
+            <div id="story-tab" class="tab-content">
+                <div class="card-aesthetic">
+                    <span class="badge">Momen Kita 📸</span>
+                    <p class="sub-text" style="margin-bottom: 15px;">(Coba klik foto-fotonya deh!)</p>
+                    <div class="gallery-vertical">
+                        <div class="polaroid-frame" onclick="shakePhoto(this)">
+                            <img src="love1.jpeg" alt="Moment 1">
+                            <p class="caption">makasii banyakk udah bikin hidup aku lebih happyy, with everything about aku beruntung banget udah ketemu kamuu, kenal kamuu. i am also very luck to have you i love you infinitely</p>
+                        </div>
+                        <div class="polaroid-frame" onclick="shakePhoto(this)">
+                            <img src="love2.jpeg" alt="Moment 2">
+                            <p class="caption">Si paling ganteng, paling sabar, dan paling bisa bikin aku jatuh cinta berkali-kali setiap hari❤️</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 3: FUN ZONE ================= -->
+            <div id="fun-tab" class="tab-content">
+                <div class="card-aesthetic">
+                    <span class="badge">Love Meter 📈</span>
+                    <h3>Seberapa Sayang Aku Hari Ini?</h3>
+                    <div id="love-percent" class="counter-display">0%</div>
+                    <button class="btn-action" onclick="startLoveCounter()">Cek Kadar Sayang</button>
+                </div>
+
+                <div class="card-aesthetic">
+                    <span class="badge">Q&A Corner 🤔</span>
+                    <h3>Hari ini kamu udah bahagia belum?</h3>
+                    <div class="btn-group">
+                        <button class="btn-choice btn-yes" onclick="answerQuestion('yes')">Udah Dong! 🥰</button>
+                        <button class="btn-choice btn-no" onclick="answerQuestion('no')">Belum 🥺</button>
+                    </div>
+                    <div id="question-response" class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 4: WISH ZONE (KARTU UCAPAN BARU) ================= -->
+            <div id="wish-tab" class="tab-content">
+                <div class="card-aesthetic wish-box">
+                    <span class="badge" style="display: block; width: max-content; margin: 0 auto 12px auto;">My Wishes 🕊️</span>
+                    <h2 class="wish-title">Harapan Kecilku Buat Kamu</h2>
+                    
+                    <ul class="wish-list">
+                        <li class="wish-item">
+                            <span class="wish-bullet">🤍</span>
+                            <p>Semoga kamu selalu dilimpahi kesehatan, kebahagiaan, dan dilancarkan dalam segala urusan atau impian yang lagi kamu kejar sekarang.</p>
+                        </li>
+                        <li class="wish-item">
+                            <span class="wish-bullet">🤍</span>
+                            <p>Semoga sesibuk atau secapek apa pun hari-hari yang kamu lewati, kamu gak pernah lupa kalau di sini ada aku yang selalu mendukungmu sepenuh hati.</p>
+                        </li>
+                        <li class="wish-item">
+                            <span class="wish-bullet">🤍</span>
+                            <p>Dan yang paling penting, semoga hubungan kita bisa terus berjalan baik, saling melengkapi, dewasa bareng-bareng, dan tetap kuat dalam komitmen ini.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>Made with 💖 specially for you</p>
+        </footer>
+    </div>
+
+    <!-- SURAT RAHASIA POPUP -->
+    <div id="surat-modal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>Dear, Favorite Person 📝</h2>
+            <div class="modal-body">
+                <p>Allooo sayanggkuu yang paling gantengg, maniss, dan paling nyebelinnn.......</p>
+                <br>
+                <p>Pertama, aku mau bilang makasii banyakk yaa untuk semuanyaa. aku bener-bener bersyukur banget dapetin kamu. makasih udah jadi orang yang paling sabar menghadapi semua tingkah laku aku, udah selalu ada dengerin keluh kesah aku, and ngga pernah bosen buat ngasih support di saat aku lagi ngerasa capek. kehadiran kamu itu bener-bener jadi hal yang terbsik yang aku punyaa.</p>
+                <br>
+                <p>Tapi di sisi lain, aku juga mau minta maaff yaa... maaf kalau sampai hari ini aku masih banyak kurangnya, aku belum bisa jadi yang terbaik dan belum bisa sepenuhnya sesuai sama apa yang kamu harapkan. aku masih terus belajar buat jadi yang lebih baik lagi buat kamu.</p>
+                <br>
+                <p>Intinya, aku sayangg bangett sama kamuu. jangan pernah bosen sama aku yaaa, sayangggg? Tetap sama aku terus, kita lewatin hari-hari ke depan bareng-bareng. *I love you more than coding, and more than anything!* 🤭❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⚙️ SCRIPT LOGIKA JAVASCRIPT -->
+    <script>
+        let progressInterval;
+
+        // Logika perpindahan halaman tab
+        function switchTab(event, tabId) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            event.currentTarget.classList.add("active");
+        }
+
+        // Logika play/pause pemutar musik bawaan & animasi progress bar spotify
+        function togglePlayPause() {
+            const music = document.getElementById("bg-music");
+            const spotifyPlayBtn = document.getElementById("spotify-play-btn");
+            const floatingMusicBtn = document.querySelector(".floating-music");
+            const progressBar = document.getElementById("progress-running");
+            const currentTimeText = document.getElementById("current-time");
+
+            if (music.paused) {
+                music.play().catch(function(error) {
+                    console.log("Musik butuh interaksi user pertama kali.");
+                });
+                spotifyPlayBtn.innerText = "⏸️";
+                if (floatingMusicBtn) floatingMusicBtn.innerText = "⏸️";
+
+                let currentPercent = parseFloat(progressBar.style.width) || 0;
+                let seconds = 0;
+
+                clearInterval(progressInterval);
+                progressInterval = setInterval(() => {
+                    if (currentPercent < 100) {
+                        currentPercent += 0.5;
+                        progressBar.style.width = currentPercent + "%";
+                        seconds++;
+                        let displayMin = Math.floor(seconds / 60);
+                        let displaySec = seconds % 60;
+                        currentTimeText.innerText = displayMin + ":" + (displaySec < 10 ? "0" : "") + displaySec;
+                    } else {
+                        clearInterval(progressInterval);
+                    }
+                }, 1000);
+            } else {
+                music.pause();
+                spotifyPlayBtn.innerText = "▶️";
+                if (floatingMusicBtn) floatingMusicBtn.innerText = "🎵";
+                clearInterval(progressInterval);
+            }
+        }
+
+        // Membuka jendela amplop surat rahasia
+        function openModal() {
+            document.getElementById("surat-modal").classList.add("active");
+            const music = document.getElementById("bg-music");
+            if (music.paused) { togglePlayPause(); }
+        }
+
+        // Menutup jendela amplop surat rahasia
+        function closeModal() {
+            document.getElementById("surat-modal").classList.remove("active");
+        }
+
+        // Efek goyang ketika foto polaroid diklik
+        function shakePhoto(element) {
+            element.classList.add("shake-anim");
+            setTimeout(() => { element.classList.remove("shake-anim"); }, 400);
+        }
+
+        // Animasi angka Love Meter acak berujung ribuan persen
+        function startLoveCounter() {
+            const scoreText = document.getElementById("love-percent");
+            let currentScore = 0;
+            let finalTarget = Math.floor(Math.random() * 300) + 1200; 
+
+            let interval = setInterval(() => {
+                currentScore += Math.floor(finalTarget / 20);
+                if (currentScore >= finalTarget) {
+                    clearInterval(interval);
+                    scoreText.innerText = finalTarget + "% ❤️";
+                } else {
+                    scoreText.innerText = currentScore + "%";
+                }
+            }, 40);
+        }
+
+        // Logika respons tombol Q&A Corner
+        function answerQuestion(status) {
+            const responseBox = document.getElementById("question-response");
+            responseBox.classList.add("show");
+            if (status === "yes") {
+                responseBox.innerHTML = "Yeay! Seneng banget dengernya. Bahagia terus ya sama aku! 🌸";
+                responseBox.style.color = "#ff527b";
+            } else {
+                responseBox.innerHTML = "Sini aku peluk online 🤗 Habis ini kita jajan seblak/eskrim yuk!";
+                responseBox.style.color = "#8c767e";
+            }
+        }
+    </script>
+</body>
+</html>

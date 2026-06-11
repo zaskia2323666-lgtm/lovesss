@@ -1,0 +1,115 @@
+/* --- 🟢 SPOTIFY CARD AESTHETIC STYLE --- */
+.spotify-card {
+    background: #22252a !important; /* Warna gelap khas Spotify player */
+    color: #ffffff !important;
+    padding: 18px !important;
+    text-align: left !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.spotify-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.spotify-logo {
+    font-size: 1.1rem;
+}
+
+.spotify-status {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b3b3b3;
+    font-weight: 700;
+}
+
+.spotify-track-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.spotify-album-art {
+    width: 65px;
+    height: 65px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.spotify-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.spotify-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.spotify-artist {
+    font-size: 0.85rem;
+    color: #b3b3b3;
+}
+
+/* Progress Bar */
+.spotify-progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.time-text {
+    font-size: 0.7rem;
+    color: #b3b3b3;
+}
+
+.spotify-progress-bar {
+    flex: 1;
+    height: 4px;
+    background: #4f4f4f;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.spotify-progress-current {
+    width: 0%; /* Diatur jalannya lewat JavaScript */
+    height: 100%;
+    background: #1db954; /* Warna hijau khas Spotify */
+    border-radius: 2px;
+    transition: width 0.5s linear;
+}
+
+/* Kontrol Player */
+.spotify-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.spot-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.spot-btn:active {
+    transform: scale(0.9);
+}
+
+.play-main {
+    font-size: 1.8rem !important; /* Bikin tombol play tengah lebih gede */
+}
